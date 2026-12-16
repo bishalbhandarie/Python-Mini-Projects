@@ -89,13 +89,35 @@ def triangle_pattern():
     rows = int(input("Enter the number of rows: "))
     for i in range(1, rows+1):
         print(" " * (rows-i), ("*" * (2*i-1)))
-        
+
+def number_guesser():
+    from random import randint
+    number = randint(0, 100)
+    attempts = 0
+    while True:
+        try:
+            user_guess = int(input("What's your guess? "))
+            if user_guess > number:
+                print("Too big!")
+                attempts += 1
+                continue
+            elif user_guess < number:
+                print("Too small!")
+                attempts += 1
+                continue
+            else:
+                print(f"You guessed the number {number} correctly in {attempts} attempts.")
+                break
+        except Exception as e:
+            print(f"Error: {e}")
+            
 while True:
     print("1. Prime Composite Number Displayer")
     print("2. Armstrong Number Displayer")
     print("3. Fibonacci Series Displayer")
     print("4. Triangle Pattern Displayer")
-    print("5. Exit")
+    print("5. Play Number Guessing Game")
+    print("6. Exit")
     try:
         user_choice = input("Enter your choice: ")
         if(user_choice == "1"):
@@ -107,6 +129,8 @@ while True:
         elif(user_choice == "4"):
             triangle_pattern()
         elif(user_choice == "5"):
+            number_guesser()
+        elif(user_choice == "6"):
             break
         else:
             print("Invalid choice. Try again.")
