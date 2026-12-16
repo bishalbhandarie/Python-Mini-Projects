@@ -84,12 +84,18 @@ def fibonacciSeries():
         b = c
     
     print()
+
+def triangle_pattern():
+    rows = int(input("Enter the number of rows: "))
+    for i in range(1, rows+1):
+        print(" " * (rows-i), ("*" * (2*i-1)))
         
 while True:
     print("1. Prime Composite Number Displayer")
     print("2. Armstrong Number Displayer")
     print("3. Fibonacci Series Displayer")
-    print("4. Exit")
+    print("4. Triangle Pattern Displayer")
+    print("5. Exit")
     try:
         user_choice = input("Enter your choice: ")
         if(user_choice == "1"):
@@ -99,6 +105,8 @@ while True:
         elif(user_choice == "3"):
             fibonacciSeries()
         elif(user_choice == "4"):
+            triangle_pattern()
+        elif(user_choice == "5"):
             break
         else:
             print("Invalid choice. Try again.")
